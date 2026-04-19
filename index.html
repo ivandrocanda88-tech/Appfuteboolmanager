@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Football Manager Lite</title>
+<style>
+body { font-family: Arial; background:#0b172a; color:#fff; text-align:center; }
+button { padding:10px; margin:5px; border:none; border-radius:8px; cursor:pointer; }
+.card { background:#13203a; padding:15px; margin:10px; border-radius:10px; }
+</style>
+</head>
+
+<body>
+
+<h1>⚽ Football Manager Lite</h1>
+
+<div class="card">
+<p>💰 Dinheiro: <span id="money">1000</span></p>
+<p>🏆 Divisão: <span id="division">3</span></p>
+<p>⭐ Força do Time: <span id="team">50</span></p>
+</div>
+
+<div class="card">
+<h3>🎮 Jogo</h3>
+<button onclick="playMatch()">Jogar Partida</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h3>🔁 Transferências</h3>
+<button onclick="buyPlayer()">Comprar Jogador (+5 força) - 300</button>
+<button onclick="sellPlayer()">Vender Jogador (-5 força) +200</button>
+</div>
+
+<div class="card">
+<h3>🏆 Competição Europeia</h3>
+<button onclick="playChampions()">Jogar Champions</button>
+<p id="champions"></p>
+</div>
+
+<script>
+
+let money = 1000;
+let division = 3;
+let team = 50;
+
+function updateUI() {
+  document.getElementById("money").innerText = money;
+  document.getElementById("division").innerText = division;
+  document.getElementById("team").innerText = team;
+}
+
+function playMatch() {
+  let opponent = Math.floor(Math.random() * 100);
+  let result = "";
+
+  if (team > opponent) {
+    result = "🏆 Vitória!";
+    money += 200;
+  } else {
+    result = "❌ Derrota!";
+    money -= 50;
+  }
+
+  // subir divisão
+  if (money > 2000 && division > 1) {
+    division--;
+    money -= 500;
+    result += " ⬆️ Subiu de divisão!";
+  }
+
+  document.getElementById("result").innerText = result;
+  updateUI();
+}
+
+function buyPlayer() {
+  if (money >= 300) {
+    team += 5;
+    money -= 300;
+  } else {
+    alert("Sem dinheiro!");
+  }
+  updateUI();
+}
+
+function sellPlayer() {
+  if (team > 10) {
+    team -= 5;
+    money += 200;
+  }
+  updateUI();
+}
+
+function playChampions() {
+  if (division !== 1) {
+    document.getElementById("champions").innerText = "Só disponível na 1ª divisão!";
+    return;
+  }
+
+  let win = Math.random() > 0.5;
+  if (win) {
+    money += 1000;
+    document.getElementById("champions").innerText = "🏆 Ganhou Champions!";
+  } else {
+    document.getElementById("champions").innerText = "Eliminado...";
+  }
+
+  updateUI();
+}
+
+updateUI();
+
+</script>
+
+</body>
+</html>
